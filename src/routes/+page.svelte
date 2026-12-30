@@ -26,15 +26,19 @@
 	let activeBrand = $state<BrandId | 'all'>('all');
 	let activeFilter = $state<QuickFilter>('all');
 	let spotlightIndex = $state(0);
+	let heroIndex = $state(3); // ASUS Googlebook 14 default hero preview
 
 	let finderRailEl: HTMLDivElement | undefined = $state();
 
 	const waveOneModels = GOOGLEBOOKS;
+	const heroItems = waveOneModels.map((model) => ({
+		model,
+		photo: getProductPhoto(model)
+	}));
 	const spotlightModel = $derived(waveOneModels[spotlightIndex] ?? GOOGLEBOOKS[0]);
 	const spotlightPhoto = $derived(getProductPhoto(spotlightModel));
-	// The hero shows the last model that has a real photo, if any.
-	const heroModel = GOOGLEBOOKS.findLast((m) => getProductPhoto(m));
-	const heroPhoto = heroModel && getProductPhoto(heroModel);
+	const heroModel = $derived(waveOneModels[heroIndex] ?? GOOGLEBOOKS[0]);
+	const heroPhoto = $derived(getProductPhoto(heroModel));
 	const homeJsonLd = serializeJsonLd(buildHomeJsonLd());
 
 	const filteredModels = $derived.by(() => {
@@ -75,10 +79,10 @@
 </script>
 
 <svelte:head>
-	<title>Googlebook Laptops Compared: Specs &amp; Prices | GBookInsider</title>
+	<title>Googlebook Laptops 2026: Full Specs, US Prices &amp; Comparison | GBookInsider</title>
 	<meta
 		name="description"
-		content="Compare the Acer, ASUS, Dell XPS, HP and Lenovo Googlebooks side by side: prices from $899, screens, chips, ports, weight and claimed battery life."
+		content="Compare all five official Googlebook laptops from Acer, ASUS, Dell (XPS), HP, and Lenovo. Verified US prices from $899, Intel Core Ultra vs. Snapdragon X Elite specs, OLED displays, ports, weight, and claimed battery life."
 	/>
 	<meta name="robots" content={ROBOTS_INDEX} />
 	<link rel="canonical" href={`${SITE_URL}/`} />
@@ -102,55 +106,83 @@
 </svelte:head>
 
 <main id="main-content" class="page-shell">
-	<!-- 1. OPEN ATMOSPHERIC LIQUID GLASS HERO -->
-	<section class="hero-stage-band" aria-label="Googlebook lineup overview">
-		<div class="hero-ribbon-bg" aria-hidden="true"></div>
-
+	<!-- 1. HERO SECTION -->
+	<section class="hero-stage-band" aria-label="Official Googlebook laptops overview">
 		<div class="hero-grid">
 			<div class="hero-left">
-				<h1>Compare all five Googlebook laptops</h1>
+				<span class="hero-kicker">2026 Official Lineup</span>
+				<h1>Googlebook Laptops: Full Specs &amp; Side-by-Side Comparison</h1>
 
 				<p class="hero-lead">
-					See how the Acer, ASUS, Dell XPS, HP and Lenovo Googlebooks differ on price, battery, weight and ports. Prices start at $899 in the US.
+					Compare all five official Googlebook laptops from Acer, ASUS, Dell (XPS), HP, and Lenovo. Every listing pairs verified US pricing from $899 with display, processor, port, weight, and claimed battery specifications.
 				</p>
+
+				<dl class="hero-stats" aria-label="Lineup summary">
+					<div>
+						<dt>Official Models</dt>
+						<dd class="mono-metric">5 Brands</dd>
+					</div>
+					<div>
+						<dt>US Starting Price</dt>
+						<dd class="mono-metric">$899</dd>
+					</div>
+					<div>
+						<dt>Claimed Battery</dt>
+						<dd class="mono-metric">Up to 19 hrs</dd>
+					</div>
+				</dl>
 
 				<div class="hero-ctas">
 					<a href="#spec-matrix" class="primary-cta">
-						Compare all five
-					</a>
-					<a href="#buying-guide" class="secondary-glass-cta">
-						Help me choose
+						Compare All Five Models
 					</a>
 				</div>
-
-				<p class="hero-note">
-					Independent site, not affiliated with Google. Each model page shows where and when we checked its price.
-				</p>
 			</div>
 
 			<div class="hero-right">
-				<div class="hero-render-frame">
-					{#if heroPhoto}
-						<img src={heroPhoto.url} alt={heroModel?.name ?? ''} fetchpriority="high" class="hero-render-img is-photo" />
-					{:else}
-						<img
-							src="/images/hero-googlebook-1152.webp"
-							srcset="/images/hero-googlebook-480.webp 480w, /images/hero-googlebook-768.webp 768w, /images/hero-googlebook-1152.webp 1152w"
-							sizes="(max-width: 920px) 94vw, 600px"
-							alt="Illustration of a silver laptop with a blue abstract wallpaper"
-							width="1152"
-							height="864"
-							fetchpriority="high"
-							class="hero-render-img"
-						/>
-					{/if}
+				<div class="hero-stage-card glass-panel-strong">
+					<a href={`/devices/${heroModel.slug}`} class="hero-stage-link" aria-label={`View ${heroModel.name} specifications`}>
+						{#if heroPhoto}
+							<img
+								src={heroPhoto.url}
+								alt={`${heroModel.name} official product photo`}
+								width="1200"
+								height="908"
+								fetchpriority="high"
+								class="hero-render-img"
+							/>
+						{/if}
+					</a>
+
+					<div class="hero-stage-caption">
+						<div>
+							<strong>{heroModel.name}</strong>
+							<span>{heroModel.siliconFamily} · {heroModel.displaySizeInches}" {heroModel.isOled ? 'OLED' : 'IPS LCD'}</span>
+						</div>
+						<span class="mono-metric hero-stage-price">${heroModel.priceUsd.toLocaleString()} US</span>
+					</div>
+
+					<div class="hero-thumbs" role="group" aria-label="Preview Googlebook models">
+						{#each heroItems as item, i (item.model.id)}
+							<button
+								type="button"
+								class={['hero-thumb-btn', heroIndex === i && 'is-active']}
+								aria-label={`Preview ${item.model.name}`}
+								aria-pressed={heroIndex === i}
+								onclick={() => (heroIndex = i)}
+							>
+								{#if item.photo}
+									<img src={item.photo.url} alt="" width="120" height="91" loading="eager" />
+								{/if}
+								<span>{item.model.brandName}</span>
+							</button>
+						{/each}
+					</div>
 				</div>
 
-				<p class="image-note">
-					{heroPhoto
-						? `${heroModel?.name}. ${heroPhoto.credit}`
-						: 'Illustration, not a real product photo'}
-				</p>
+				{#if heroPhoto}
+					<p class="image-note">{heroModel.name} ({heroPhoto.credit})</p>
+				{/if}
 			</div>
 		</div>
 	</section>
@@ -269,27 +301,9 @@
 			<div>
 				<h2 id="finder-heading">Find a Googlebook</h2>
 				<p class="section-subtitle">
-					Filter by what matters to you, then add two or three laptops to compare.
+					Filter by display, processor, form factor, or battery rating, then select up to three models to compare.
 				</p>
 			</div>
-			<button
-				type="button"
-				class="glass-pill finder-helper-btn"
-				onclick={() => appState.openSearch()}
-			>
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<line x1="4" y1="21" x2="4" y2="14" />
-					<line x1="4" y1="10" x2="4" y2="3" />
-					<line x1="12" y1="21" x2="12" y2="12" />
-					<line x1="12" y1="8" x2="12" y2="3" />
-					<line x1="20" y1="21" x2="20" y2="16" />
-					<line x1="20" y1="12" x2="20" y2="3" />
-					<line x1="1" y1="14" x2="7" y2="14" />
-					<line x1="9" y1="8" x2="15" y2="8" />
-					<line x1="17" y1="16" x2="23" y2="16" />
-				</svg>
-				<span>Search laptops</span>
-			</button>
 		</div>
 
 		<div class="filter-pills" role="group" aria-label="Filter laptops by capability">
@@ -625,28 +639,61 @@
 		justify-items: start;
 	}
 
+	.hero-kicker {
+		display: inline-block;
+		padding: 0.22rem 0.65rem;
+		border-radius: var(--radius-lg);
+		background: var(--accent-soft);
+		color: var(--accent-strong);
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+	}
+
 	.hero-left h1 {
 		margin: 0;
-		font-size: clamp(2rem, 1.2rem + 2.8vw, 3.35rem);
+		font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.95rem);
 		font-weight: 800;
-		line-height: 1.06;
-		letter-spacing: -0.035em;
-		max-inline-size: 13ch;
+		line-height: 1.08;
+		letter-spacing: -0.03em;
+		max-inline-size: 18ch;
 	}
 
 	.hero-lead {
 		margin: 0;
-		max-inline-size: 46ch;
+		max-inline-size: 50ch;
 		color: var(--ink-secondary);
 		font-size: 0.98rem;
-		line-height: 1.55;
+		line-height: 1.6;
+	}
+
+	.hero-stats {
+		margin: 0.15rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.75rem;
+		padding-block: 0.7rem;
+		border-block: 1px solid var(--glass-border-outer);
+		inline-size: 100%;
+	}
+
+	.hero-stats dt {
+		font-size: 0.72rem;
+		color: var(--ink-muted);
+	}
+
+	.hero-stats dd {
+		margin: 0.12rem 0 0;
+		font-size: 0.98rem;
+		font-weight: 800;
+		color: var(--ink-primary);
 	}
 
 	.hero-ctas {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.7rem;
-		margin-block-start: 0.35rem;
+		margin-block-start: 0.2rem;
 	}
 
 	.primary-cta {
@@ -671,40 +718,11 @@
 		filter: brightness(1.06);
 	}
 
-	.secondary-glass-cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding-block: 0.72rem;
-		padding-inline: 1.3rem;
-		border-radius: var(--radius-pill);
-		background: var(--glass-surface-strong);
-		backdrop-filter: blur(20px);
-		border: 1px solid var(--glass-border);
-		outline: 1px solid var(--glass-border-outer);
-		outline-offset: -1px;
-		box-shadow: var(--glass-inner-rim), var(--glass-shadow);
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: var(--ink-primary);
-		transition: border-color 0.16s ease, background-color 0.16s ease;
-	}
-
-	.secondary-glass-cta:hover {
-		border-color: var(--accent);
-	}
-
-	.hero-note {
-		margin: 0;
-		max-inline-size: 52ch;
-		font-size: 0.82rem;
-		color: var(--ink-muted);
-	}
-
 	.image-note {
-		margin: 0.4rem 0 0;
+		margin: 0.45rem 0 0;
 		font-size: 0.75rem;
 		color: var(--ink-muted);
+		text-align: center;
 	}
 
 	.rank-note {
@@ -717,23 +735,101 @@
 	.hero-right {
 		position: relative;
 		display: grid;
-		place-items: center;
+		justify-items: stretch;
 	}
 
-	.hero-render-frame {
-		position: relative;
-		inline-size: 100%;
-		border-radius: var(--radius-xl);
-		overflow: clip;
-		-webkit-mask-image: radial-gradient(88% 86% at 50% 50%, #000 68%, transparent 100%);
-		mask-image: radial-gradient(88% 86% at 50% 50%, #000 68%, transparent 100%);
+	.hero-stage-card {
+		padding: clamp(0.85rem, 1.8vw, 1.25rem);
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.hero-stage-link {
+		display: grid;
+		place-items: center;
+		padding: 0.5rem 0.75rem;
+		border-radius: var(--radius-lg);
+		background: var(--glass-surface-subtle);
 	}
 
 	.hero-render-img {
 		inline-size: 100%;
+		max-block-size: 18.5rem;
 		block-size: auto;
 		aspect-ratio: 4 / 3;
-		object-fit: cover;
+		object-fit: contain;
+		filter: drop-shadow(0 14px 24px rgb(15 23 42 / 0.16));
+	}
+
+	.hero-stage-caption {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding-inline: 0.15rem;
+	}
+
+	.hero-stage-caption strong {
+		display: block;
+		font-size: 0.96rem;
+	}
+
+	.hero-stage-caption span {
+		font-size: 0.78rem;
+		color: var(--ink-muted);
+	}
+
+	.hero-stage-price {
+		font-size: 0.9rem !important;
+		font-weight: 800;
+		color: var(--accent-strong) !important;
+		white-space: nowrap;
+	}
+
+	.hero-thumbs {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.4rem;
+	}
+
+	.hero-thumb-btn {
+		display: grid;
+		justify-items: center;
+		gap: 0.25rem;
+		padding: 0.35rem 0.25rem;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--glass-border-outer);
+		background: var(--glass-surface-subtle);
+		cursor: pointer;
+		transition: border-color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.hero-thumb-btn:hover {
+		border-color: var(--accent);
+		background: var(--glass-surface-strong);
+	}
+
+	.hero-thumb-btn.is-active {
+		border-color: var(--accent);
+		background: var(--accent-soft);
+	}
+
+	.hero-thumb-btn img {
+		inline-size: 100%;
+		max-inline-size: 3.5rem;
+		block-size: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: contain;
+	}
+
+	.hero-thumb-btn span {
+		font-size: 0.68rem;
+		font-weight: 700;
+		color: var(--ink-secondary);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		max-inline-size: 100%;
 	}
 
 	/* 2. BRAND BAR */
