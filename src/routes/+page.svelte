@@ -18,7 +18,6 @@
 	} from '#lib/seo.js';
 	import { getProductPhoto } from '#lib/data/photos.js';
 	import { appState } from '#lib/stores/app.svelte.js';
-	import GooglebookStage3D from '#lib/components/GooglebookStage3D.svelte';
 	import DeviceIllustration from '#lib/components/DeviceIllustration.svelte';
 	import SortableSpecTable from '#lib/components/SortableSpecTable.svelte';
 
@@ -27,7 +26,6 @@
 	let activeBrand = $state<BrandId | 'all'>('all');
 	let activeFilter = $state<QuickFilter>('all');
 	let spotlightIndex = $state(0);
-	let interactiveHero3D = $state(false);
 
 	let finderRailEl: HTMLDivElement | undefined = $state();
 
@@ -131,39 +129,25 @@
 			</div>
 
 			<div class="hero-right">
-				{#if interactiveHero3D}
-					<div class="hero-3d-wrap">
-						<GooglebookStage3D model={spotlightModel} theme={appState.theme} />
-					</div>
-				{:else}
-					<div class="hero-render-frame">
-						{#if heroPhoto}
-							<img src={heroPhoto.url} alt={heroModel?.name ?? ''} fetchpriority="high" class="hero-render-img is-photo" />
-						{:else}
-							<img
-								src="/images/hero-googlebook-1152.webp"
-								srcset="/images/hero-googlebook-480.webp 480w, /images/hero-googlebook-768.webp 768w, /images/hero-googlebook-1152.webp 1152w"
-								sizes="(max-width: 920px) 94vw, 600px"
-								alt="Illustration of a silver laptop with a blue abstract wallpaper"
-								width="1152"
-								height="864"
-								fetchpriority="high"
-								class="hero-render-img"
-							/>
-						{/if}
-					</div>
-				{/if}
+				<div class="hero-render-frame">
+					{#if heroPhoto}
+						<img src={heroPhoto.url} alt={heroModel?.name ?? ''} fetchpriority="high" class="hero-render-img is-photo" />
+					{:else}
+						<img
+							src="/images/hero-googlebook-1152.webp"
+							srcset="/images/hero-googlebook-480.webp 480w, /images/hero-googlebook-768.webp 768w, /images/hero-googlebook-1152.webp 1152w"
+							sizes="(max-width: 920px) 94vw, 600px"
+							alt="Illustration of a silver laptop with a blue abstract wallpaper"
+							width="1152"
+							height="864"
+							fetchpriority="high"
+							class="hero-render-img"
+						/>
+					{/if}
+				</div>
 
-				<button
-					type="button"
-					class="mode-switch-pill"
-					onclick={() => (interactiveHero3D = !interactiveHero3D)}
-					aria-pressed={interactiveHero3D}
-				>
-					{interactiveHero3D ? 'Show picture' : 'View in 3D'}
-				</button>
 				<p class="image-note">
-					{heroPhoto && !interactiveHero3D
+					{heroPhoto
 						? `${heroModel?.name}. ${heroPhoto.credit}`
 						: 'Illustration, not a real product photo'}
 				</p>
@@ -607,9 +591,9 @@
 			</p>
 		</div>
 		<div class="eeat-links">
-			<a href="/editorial-policy" class="glass-pill is-active">Editorial &amp; AI Policy</a>
-			<a href="/about" class="glass-pill">About us</a>
-			<a href="/contact" class="glass-pill">Report a mistake</a>
+			<a href="/editorial-policy" class="glass-pill is-active">Editorial Policy</a>
+			<a href="/about" class="glass-pill">About GBookInsider</a>
+			<a href="/contact" class="glass-pill">Contact &amp; Corrections</a>
 		</div>
 	</section>
 </main>
@@ -752,32 +736,6 @@
 		object-fit: cover;
 	}
 
-	.hero-3d-wrap {
-		inline-size: 100%;
-	}
-
-	.mode-switch-pill {
-		position: absolute;
-		inset-block-start: 0.75rem;
-		inset-inline-end: 0.75rem;
-		padding-block: 0.34rem;
-		padding-inline: 0.75rem;
-		border-radius: var(--radius-pill);
-		background: var(--glass-surface-strong);
-		backdrop-filter: blur(18px);
-		border: 1px solid var(--glass-border);
-		box-shadow: var(--glass-inner-rim), var(--glass-shadow);
-		font-size: 0.76rem;
-		font-weight: 600;
-		color: var(--ink-secondary);
-		cursor: pointer;
-	}
-
-	.mode-switch-pill:hover {
-		border-color: var(--accent);
-		color: var(--accent-strong);
-	}
-
 	/* 2. BRAND BAR */
 	.brand-bar {
 		display: flex;
@@ -786,7 +744,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.55rem 0.75rem;
-		border-radius: var(--radius-pill);
+		border-radius: var(--radius-lg);
 		margin-block: 1rem 1.15rem;
 	}
 
@@ -922,7 +880,7 @@
 		inset-inline-end: 0.35rem;
 		display: flex;
 		padding: 0.1rem 0.35rem;
-		border-radius: var(--radius-pill);
+		border-radius: var(--radius-lg);
 		background: var(--glass-surface-strong);
 		border: 1px solid var(--glass-border);
 	}

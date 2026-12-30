@@ -96,9 +96,9 @@
 
 <header
 	bind:this={headerEl}
-	class={['site-header', isWide && 'is-wide', isMeasuring && 'is-measuring']}
+	class={['site-header glass-panel', isWide && 'is-wide', isMeasuring && 'is-measuring']}
 >
-	<div bind:this={innerEl} class="header-inner glass-panel">
+	<div bind:this={innerEl} class="header-inner">
 		<a class="site-logo" href="/">
 			<span class="logo-mark" aria-hidden="true">
 				<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -186,10 +186,13 @@
 
 <style>
 	.site-header {
-		position: sticky;
-		inset-block-start: 0.75rem;
+		position: relative;
 		z-index: 40;
-		padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+		inline-size: 100%;
+		border-radius: 0;
+		border-inline: 0;
+		border-block-start: 0;
+		outline: 0;
 		margin-block-end: 0.75rem;
 	}
 
@@ -206,9 +209,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
-		padding-block: 0.48rem;
-		padding-inline: 0.75rem;
-		border-radius: var(--radius-pill);
+		padding-block: 0.65rem;
+		padding-inline: clamp(0.75rem, 2.5vw, 2rem);
 	}
 
 	.header-inner > * {

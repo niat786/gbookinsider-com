@@ -36,7 +36,7 @@ ${modelLines}
 
 - [Side-by-Side Comparator](${SITE_URL}/compare): Compare up to three Googlebook laptops across price, silicon, NPU, display, weight, battery, and ports.
 - [About & Methodology](${SITE_URL}/about): Primary source verification and site mission.
-- [Editorial & AI Policy](${SITE_URL}/editorial-policy): Fact-checking, AI transparency, and corrections policy.
+- [Editorial Policy](${SITE_URL}/editorial-policy): Source verification, testing standards, and corrections policy.
 - [Contact & Corrections](${SITE_URL}/contact): Report hardware specification updates or reach the editorial team.
 - [Privacy Policy](${SITE_URL}/privacy) | [Cookie Policy](${SITE_URL}/cookies) | [Terms of Use](${SITE_URL}/terms) | [Affiliate & Independence Disclaimer](${SITE_URL}/disclaimer)
 ${articleSection}

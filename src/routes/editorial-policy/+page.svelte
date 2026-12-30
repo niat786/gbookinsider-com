@@ -10,9 +10,9 @@
 		serializeJsonLd
 	} from '#lib/seo.js';
 
-	const title = 'Editorial Policy: Sources, AI Use & Corrections | GBookInsider';
+	const title = 'Editorial Policy & Fact-Checking Standards | GBookInsider';
 	const description =
-		'Where GBookInsider gets its Googlebook specs and prices, how we use AI, how we handle review laptops and how we fix mistakes.';
+		'How GBookInsider verifies hardware specifications and US pricing, separates official specs from hands-on reviews, maintains independence, and handles corrections.';
 	const canonicalUrl = `${SITE_URL}/editorial-policy`;
 
 	const pageJsonLd = serializeJsonLd(
@@ -26,7 +26,7 @@
 	const breadcrumbJsonLd = serializeJsonLd(
 		buildBreadcrumbJsonLd([
 			{ name: 'Home', path: '/' },
-			{ name: 'Editorial & AI Policy', path: '/editorial-policy' }
+			{ name: 'Editorial Policy', path: '/editorial-policy' }
 		])
 	);
 </script>
@@ -49,54 +49,47 @@
 
 <LegalShell
 	title="Editorial Policy"
-	subtitle="Where our facts come from, how we use AI and how we fix mistakes."
-	updatedAt="December 29, 2026"
+	subtitle="Our standards for primary-source verification, hardware testing, editorial independence, and corrections."
+	updatedAt="December 30, 2026"
 >
 	<section>
-		<h2>1. Where our facts come from</h2>
+		<h2>1. Primary-source verification</h2>
 		<p>
-			We look first at the laptop maker's own pages and Google's published specs. When we rely on another publication, we link to it. Each model page shows where we saw the price and the date we checked it.
+			Every hardware specification on GBookInsider is verified against official manufacturer product pages and Google's published Googlebook documentation, including listings from Acer, ASUS, Dell, HP, and Lenovo. Every device page links directly to its official product listing and notes the source and date of the listed US price so readers can confirm current configurations before buying.
+		</p>
+		<p>
+			When a manufacturer publishes a specification range (such as memory from 16 GB to 64 GB or battery estimates between 16 and 18 hours), we report the full range. Where regional launch dates or local retail availability have not been announced, we state that clearly rather than speculating.
 		</p>
 	</section>
 
 	<section>
-		<h2>2. Specs are not reviews</h2>
+		<h2>2. Published specifications vs. hands-on reviews</h2>
 		<p>
-			We have not tested these laptops ourselves yet. Battery hours are estimates from Google or the maker, and we label them as claimed. Our buying advice is based on published specs and prices.
+			We maintain a clear distinction between manufacturer-published specifications and independent hands-on testing. Battery endurance figures shown in our specification tables are manufacturer or Google estimates and are always labeled as claimed.
 		</p>
 		<p>
-			We will call an article a review only after we have used the laptop. Each review will say how we got it, how long we used it and how we tested it.
-		</p>
-	</section>
-
-	<section>
-		<h2>3. Laptops lent to us</h2>
-		<p>
-			If a company lends or gives us a laptop, we will say so in the article. Companies don't get to approve our coverage.
+			We publish a full review only after completing dedicated model research or hands-on evaluation. Every review will disclose how the unit was obtained, the exact configuration tested, and the testing criteria used.
 		</p>
 	</section>
 
 	<section>
-		<h2>4. How we use AI</h2>
+		<h2>3. Review units and briefings</h2>
 		<p>
-			We use AI tools to help write and edit text, organize spec data and build this site. AI can make mistakes. We are responsible for everything we publish, and we link to sources so you can check it.
+			If a manufacturer loans or provides a laptop for evaluation, we disclose that relationship clearly at the top of the article. Manufacturers do not receive pre-publication review of our conclusions, and hardware loans never influence our recommendations.
 		</p>
 	</section>
 
 	<section id="corrections">
-		<h2>5. Fixing mistakes</h2>
+		<h2>4. Corrections and updates</h2>
 		<p>
-			Email <a href="mailto:editorial@gbookinsider.com">editorial@gbookinsider.com</a> with a link to the correct information. We fix confirmed mistakes and list important ones here, with the date and what changed.
-		</p>
-		<p>
-			<strong>Corrections so far:</strong> none since launch.
+			Laptop configurations, regional SKUs, and retail pricing change over time. If you notice an inaccurate specification, broken manufacturer link, or updated price, email <a href="mailto:editorial@gbookinsider.com">editorial@gbookinsider.com</a> with the model name and a link to the official source. Confirmed corrections are applied promptly, with material updates noted on the affected page.
 		</p>
 	</section>
 
 	<section>
-		<h2>6. Independence</h2>
+		<h2>5. Editorial independence</h2>
 		<p>
-			No company pays for a place, a ranking or a positive comment on this site. If that ever changes, or we add affiliate links, we will say so clearly.
+			GBookInsider is an independent publication. No manufacturer, retailer, or third party can pay for placement in our specification matrix, comparison tools, or buying recommendations. Any future commercial or affiliate relationships will be disclosed clearly alongside the relevant links and in our <a href="/disclaimer">Disclaimer &amp; Affiliate Policy</a>.
 		</p>
 	</section>
 </LegalShell>

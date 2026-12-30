@@ -13,7 +13,7 @@
 
 	const title = 'Privacy Policy | GBookInsider';
 	const description =
-		'What data GBookInsider handles, why, who receives it and how to use your privacy rights. No ads, analytics or tracking pixels.';
+		'How GBookInsider handles visitor data, server logs, email correspondence, and privacy rights. Zero third-party advertising trackers or data sales.';
 	const canonicalUrl = `${SITE_URL}/privacy`;
 
 	const pageJsonLd = serializeJsonLd(
@@ -50,107 +50,105 @@
 
 <LegalShell
 	title="Privacy Policy"
-	subtitle="What data this site handles, why, and the choices you have."
-	updatedAt="December 29, 2026"
+	subtitle="How GBookInsider handles connection data, email correspondence, and your privacy rights."
+	updatedAt="December 30, 2026"
 >
 	<section>
-		<h2>1. The short version</h2>
+		<h2>1. Overview</h2>
 		<p>
-			You can use GBookInsider without an account. We don't run ads, analytics or tracking pixels, and we don't sell personal data. We handle only the basic connection data every website receives, and anything you send us by email.
+			GBookInsider is designed for private, account-free browsing. You can inspect every specification sheet and use the comparison tools without registering. We do not sell personal information, run third-party advertising networks, or embed cross-site tracking pixels.
 		</p>
 	</section>
 
 	<section>
-		<h2>2. Who is responsible</h2>
+		<h2>2. Data controller and contact</h2>
 		{#if SITE_OWNER.name}
-			<p>GBookInsider is run by {SITE_OWNER.name}{SITE_OWNER.location ? `, ${SITE_OWNER.location}` : ''}.</p>
+			<p>GBookInsider is operated by {SITE_OWNER.name}{SITE_OWNER.location ? ` (${SITE_OWNER.location})` : ''}.</p>
 		{/if}
 		<p>
-			For any question about your data, email <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a>.
+			For privacy questions or data requests, contact <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a>.
 		</p>
 	</section>
 
 	<section>
-		<h2>3. Server logs</h2>
+		<h2>3. Technical server logs</h2>
 		<p>
-			When you open a page, the company that hosts this site may record your IP address, browser type, the page you asked for and the time. This keeps the site working and helps stop attacks. Our legal basis is our legitimate interest in running a secure website.
+			When you request a page, our web infrastructure automatically processes standard connection metadata such as IP address, user-agent string, requested URL, timestamp, and HTTP status code. This information is used strictly for site delivery, security monitoring, abuse prevention, and diagnostics under our legitimate interest in maintaining a reliable service.
 		</p>
 		{#if SITE_OWNER.hostingProvider}
-			<p>Our host is {SITE_OWNER.hostingProvider}.</p>
+			<p>Hosting infrastructure is provided by {SITE_OWNER.hostingProvider}.</p>
 		{/if}
 		{#if SITE_OWNER.logRetention}
-			<p>Logs are kept for {SITE_OWNER.logRetention}.</p>
+			<p>Technical logs are retained for {SITE_OWNER.logRetention}.</p>
 		{:else}
-			<p>Logs are kept only as long as needed for security and fault-finding.</p>
+			<p>Technical logs are retained only for as long as necessary for security and operational diagnostics.</p>
 		{/if}
 	</section>
 
 	<section>
-		<h2>4. When you email us</h2>
+		<h2>4. Direct email correspondence</h2>
 		<p>
-			We use your address and message to reply and to act on what you asked. Our legal basis is our legitimate interest in answering you. We keep emails only as long as we need them for that, or as long as the law requires. You can ask us to delete them sooner.
+			If you email us with a specification correction, privacy inquiry, or press message, we use your email address and message content solely to respond and address your request. We retain correspondence only as long as necessary to resolve the matter or meet legal obligations, and you may request earlier deletion at any time.
 		</p>
 		{#if SITE_OWNER.emailProvider}
-			<p>Our email is handled by {SITE_OWNER.emailProvider}.</p>
+			<p>Email delivery is processed by {SITE_OWNER.emailProvider}.</p>
 		{/if}
 	</section>
 
 	<section>
-		<h2>5. Your theme choice</h2>
+		<h2>5. Browser storage and preferences</h2>
 		<p>
-			If you switch between light and dark, your browser saves that choice on your device. It is not sent to us. See the <a href="/cookies">Cookie Policy</a>.
+			If you toggle between light and dark display modes, your browser stores that preference locally on your device. This preference is never transmitted to our servers. Full details are listed in our <a href="/cookies">Cookie Policy</a>.
 		</p>
 	</section>
 
 	<section>
-		<h2>6. Who else receives data</h2>
+		<h2>6. Service providers and international transfers</h2>
 		<p>
-			Our hosting and email companies process data for us so the site and our inbox can work. We don't share data with advertisers. Fonts and images load from our own site, not from other companies. We may share data if the law requires it.
+			Infrastructure and email service providers process limited technical or correspondence data strictly on our behalf to operate the website and inbox. We do not disclose visitor data to data brokers or advertising platforms. We may disclose information only when required by applicable law.
 		</p>
 		{#if SITE_OWNER.dataLocations}
-			<p>These companies may process data in {SITE_OWNER.dataLocations}.</p>
+			<p>Service providers may process data in {SITE_OWNER.dataLocations}.</p>
 		{:else}
-			<p>These companies may process data outside your country.</p>
+			<p>Service providers may process data outside your country of residence under applicable legal safeguards.</p>
 		{/if}
-		<p>
-			Where the law requires it, we rely on approved safeguards for those transfers. Email us to ask which ones apply.
-		</p>
 	</section>
 
 	<section>
-		<h2>7. Your rights</h2>
+		<h2>7. Your privacy rights</h2>
 		<p>
-			Depending on where you live, you can ask us to:
+			Depending on your jurisdiction (including under the GDPR, UK GDPR, and CCPA/CPRA), you may have the right to:
 		</p>
 		<ul>
-			<li>give you a copy of your data</li>
-			<li>correct or delete it</li>
-			<li>limit how we use it, or stop using it</li>
-			<li>move it to another service</li>
+			<li>Request access to the personal data we hold about you</li>
+			<li>Request correction or deletion of your personal data</li>
+			<li>Object to or request restriction of certain processing</li>
+			<li>Request portability of data you provided to us</li>
+			<li>Lodge a complaint with your local data protection authority</li>
 		</ul>
 		<p>
-			Email <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a> and we will reply within one month. We may need to confirm who you are first. You can also complain to your local data protection authority.
+			To exercise any right, email <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a>. We respond to verified requests within 30 days.
 		</p>
 	</section>
 
 	<section>
-		<h2>8. Links to other sites</h2>
+		<h2>8. Third-party websites</h2>
 		<p>
-			We link to laptop makers, shops and other publications. Their own privacy policies apply once you leave this site.
+			GBookInsider links to official manufacturer product pages and external publications. Once you leave gbookinsider.com, those websites operate under their own privacy policies and data practices.
 		</p>
 	</section>
 
 	<section>
-		<h2>9. Children</h2>
+		<h2>9. Children's privacy</h2>
 		<p>
-			This site is for a general audience. We don't knowingly collect personal data from children.
+			GBookInsider is intended for a general audience and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).
 		</p>
 	</section>
 
 	<section>
-		<h2>10. Changes</h2>
+		<h2>10. Policy updates</h2>
 		<p>
-			We will update this page and its date if our practices change, including before we add analytics, ads or affiliate links.
+			We update this Privacy Policy and its effective date whenever our practices change, including prior to introducing any analytics, advertising, or account features.
 		</p>
 	</section>
 </LegalShell>

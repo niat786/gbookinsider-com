@@ -29,7 +29,7 @@
 					href="/editorial-policy"
 					aria-current={currentPath === '/editorial-policy' ? 'page' : undefined}
 				>
-					Editorial &amp; AI Policy
+					Editorial Policy
 				</a>
 			</li>
 			<li>

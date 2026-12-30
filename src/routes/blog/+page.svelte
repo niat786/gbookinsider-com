@@ -79,7 +79,7 @@
 			<div class="queue-actions">
 				<a href="/#spec-matrix" class="glass-pill is-active">See all five laptops</a>
 				<a href="/compare" class="glass-pill">Compare any three</a>
-				<a href="/editorial-policy" class="glass-pill">Read Editorial &amp; AI Policy</a>
+				<a href="/editorial-policy" class="glass-pill">Read Editorial Policy</a>
 			</div>
 
 			<div class="queue-grid">

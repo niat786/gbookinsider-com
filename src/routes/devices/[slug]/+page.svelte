@@ -1,5 +1,4 @@
 <script lang="ts">
-	import GooglebookStage3D from '#lib/components/GooglebookStage3D.svelte';
 	import DeviceIllustration from '#lib/components/DeviceIllustration.svelte';
 	import { BATTERY_NOTE, SHARED_GOOGLEBOOK_PLATFORM, formatDate } from '#lib/data/googlebooks.js';
 	import {
@@ -17,7 +16,6 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-	let show3D = $state(false);
 
 	const photo = $derived(getProductPhoto(data.model));
 	const canonicalUrl = $derived(`${SITE_URL}/devices/${data.model.slug}`);
@@ -117,17 +115,12 @@
 		</div>
 
 		<div class="device-stage-col">
-			{#if show3D}
-				<GooglebookStage3D model={data.model} theme={appState.theme} />
-			{:else}
-				<div class="flat-preview">
-					<DeviceIllustration model={data.model} alt={photo ? data.model.name : ''} />
-				</div>
+			<div class="flat-preview">
+				<DeviceIllustration model={data.model} alt={photo ? data.model.name : ''} priority={true} />
+			</div>
+			{#if photo}
+				<p class="source-note">{photo.credit}</p>
 			{/if}
-			<button type="button" class="glass-pill view-toggle" onclick={() => (show3D = !show3D)}>
-				{show3D ? (photo ? 'Show photo' : 'Show drawing') : 'View in 3D'}
-			</button>
-			<p class="source-note">{photo && !show3D ? photo.credit : 'Illustration, not a real product photo'}</p>
 		</div>
 	</section>
 
@@ -339,12 +332,6 @@
 		border-radius: var(--radius-lg);
 		background: var(--glass-surface-subtle);
 		border: 1px solid var(--glass-border);
-	}
-
-	.view-toggle {
-		font-size: 0.78rem;
-		padding-block: 0.34rem;
-		padding-inline: 0.78rem;
 	}
 
 	.highlights-strip {

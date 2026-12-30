@@ -11,9 +11,9 @@
 		serializeJsonLd
 	} from '#lib/seo.js';
 
-	const title = 'Contact GBookInsider: Report a Mistake';
+	const title = 'Contact & Spec Corrections | GBookInsider';
 	const description =
-		'Report a wrong price or spec, make a privacy or copyright request, or contact GBookInsider about press and review laptops.';
+		'Contact GBookInsider to submit hardware specification corrections, privacy or trademark inquiries, or press information.';
 	const canonicalUrl = `${SITE_URL}/contact`;
 
 	const pageJsonLd = serializeJsonLd(
@@ -49,45 +49,45 @@
 </svelte:head>
 
 <LegalShell
-	title="Contact us"
-	subtitle="Report a mistake, ask about your data or get in touch."
-	updatedAt="December 29, 2026"
+	title="Contact &amp; Corrections"
+	subtitle="Reach the GBookInsider editorial team for specification updates, privacy inquiries, or press correspondence."
+	updatedAt="December 30, 2026"
 >
 	<section>
-		<h2>Report a mistake</h2>
+		<h2>1. Specification and pricing corrections</h2>
 		<p>
-			Found a wrong price or spec? Email <a href="mailto:editorial@gbookinsider.com">editorial@gbookinsider.com</a> with the laptop name and a link to the correct information. We aim to check and fix confirmed mistakes within 48 hours.
+			If you spot an outdated US price, revised configuration option, or regional availability announcement, email <a href="mailto:editorial@gbookinsider.com">editorial@gbookinsider.com</a> with the laptop model name and a link to the official source. Confirmed updates are typically verified and published within 48 hours.
 		</p>
 	</section>
 
 	<section>
-		<h2>Privacy requests</h2>
+		<h2>2. Privacy and data requests</h2>
 		<p>
-			To ask about, correct or delete your personal data, email <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a>. Our <a href="/privacy">Privacy Policy</a> explains your rights.
+			To exercise your privacy rights or ask about how GBookInsider handles data, email <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a>. Details on our data practices are outlined in our <a href="/privacy">Privacy Policy</a>.
 		</p>
 	</section>
 
 	<section>
-		<h2>Copyright or trademark concerns</h2>
+		<h2>3. Copyright and trademark inquiries</h2>
 		<p>
-			Email <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a>. Please include the page address, what the problem is, proof that you own the work or act for the owner, and how to reach you. We will review it and reply.
+			Rights holders with copyright, attribution, or trademark inquiries can contact <a href="mailto:privacy@gbookinsider.com">privacy@gbookinsider.com</a>. Please include the page URL, a description of the concern, confirmation of ownership or authorization, and your contact details.
 		</p>
 	</section>
 
 	<section>
-		<h2>Press and review laptops</h2>
+		<h2>4. Press and product announcements</h2>
 		<p>
-			Email <a href="mailto:press@gbookinsider.com">press@gbookinsider.com</a>. Lending us a laptop does not buy a positive review. See our <a href="/editorial-policy">Editorial Policy</a>.
+			Manufacturers and PR teams sharing official datasheets, regional launch updates, or review unit availability may contact <a href="mailto:press@gbookinsider.com">press@gbookinsider.com</a>. All coverage remains independent under our <a href="/editorial-policy">Editorial Policy</a>.
 		</p>
 	</section>
 
 	<section>
-		<h2>Who runs this site</h2>
+		<h2>5. Customer support notice</h2>
 		{#if SITE_OWNER.name}
-			<p>GBookInsider is run by {SITE_OWNER.name}{SITE_OWNER.location ? `, ${SITE_OWNER.location}` : ''}.</p>
+			<p>GBookInsider is published by {SITE_OWNER.name}{SITE_OWNER.location ? ` (${SITE_OWNER.location})` : ''}.</p>
 		{/if}
 		<p>
-			GBookInsider is an independent website. We can't help with orders, repairs or warranties. Please contact the laptop maker or the shop.
+			Because GBookInsider is an independent publication, we cannot assist with retail orders, returns, repairs, or hardware warranties. For support with a purchased device, please contact the laptop manufacturer or retailer directly.
 		</p>
 	</section>
 </LegalShell>

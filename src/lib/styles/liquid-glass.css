@@ -79,11 +79,11 @@
 	--cat-news: #b45309;
 	--glow-prism: linear-gradient(90deg, #4285f4 0%, #00b4d8 36%, #34a853 68%, #fbbc04 100%);
 
-	/* Radii & Spacing */
-	--radius-xl: 28px;
-	--radius-lg: 22px;
-	--radius-md: 16px;
-	--radius-sm: 11px;
+	/* Radii & Spacing (rounded-lg = 0.5rem / 8px for surfaces; pill preserved for buttons) */
+	--radius-xl: 0.5rem;
+	--radius-lg: 0.5rem;
+	--radius-md: 0.5rem;
+	--radius-sm: 0.5rem;
 	--radius-pill: 999px;
 
 	--focus-ring: 0 0 0 3px rgb(37 99 235 / 0.42);

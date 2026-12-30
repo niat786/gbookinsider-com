@@ -68,34 +68,62 @@
 	</aside>
 {/if}
 
-<footer class="site-footer">
-	<div class="footer-inner glass-panel">
-		<a href="/" class="footer-brand-wrap">
-			<span class="footer-logo" aria-hidden="true">
-				<svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-					<rect x="4" y="5" width="16" height="11" rx="2" stroke="white" stroke-width="2.2" />
-					<path d="M2 18.5h20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
-				</svg>
-			</span>
-			<strong class="footer-brand">GBookInsider</strong>
-		</a>
+<footer class="site-footer glass-panel">
+	<div class="footer-inner">
+		<div class="footer-top">
+			<div class="footer-brand-col">
+				<a href="/" class="footer-brand-wrap">
+					<span class="footer-logo" aria-hidden="true">
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+							<rect x="4" y="5" width="16" height="11" rx="2" stroke="white" stroke-width="2.2" />
+							<path d="M2 18.5h20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+						</svg>
+					</span>
+					<strong class="footer-brand">GBook<span>Insider</span></strong>
+				</a>
+				<p class="footer-summary">
+					Verified Googlebook specifications, US list prices, and side-by-side hardware comparisons.
+				</p>
+			</div>
 
-		<p class="footer-note">
-			Independent Googlebook guide. Not affiliated with Google or any laptop maker. Googlebook is a trademark of Google LLC.
-		</p>
+			<nav class="footer-menus" aria-label="Footer">
+				<div class="footer-col">
+					<h2>Googlebooks</h2>
+					<ul>
+						{#each GOOGLEBOOKS as model (model.id)}
+							<li><a href={`/devices/${model.slug}`}>{model.name}</a></li>
+						{/each}
+					</ul>
+				</div>
 
-		<nav class="footer-links" aria-label="Footer">
-			<a href="/compare">Compare</a>
-			<a href="/about">About</a>
-			<a href="/editorial-policy">Editorial &amp; AI Policy</a>
-			<a href="/contact">Contact</a>
-			<a href="/privacy">Privacy</a>
-			<a href="/cookies">Cookies</a>
-			<a href="/terms">Terms</a>
-			<a href="/disclaimer">Disclaimer</a>
-			<a href="/llms.txt">llms.txt</a>
-			<a href="/api/googlebooks.json">JSON Feed</a>
-		</nav>
+				<div class="footer-col">
+					<h2>Publication</h2>
+					<ul>
+						<li><a href="/compare">Compare Models</a></li>
+						<li><a href="/about">About</a></li>
+						<li><a href="/editorial-policy">Editorial Policy</a></li>
+						<li><a href="/contact">Contact &amp; Corrections</a></li>
+					</ul>
+				</div>
+
+				<div class="footer-col">
+					<h2>Legal</h2>
+					<ul>
+						<li><a href="/privacy">Privacy Policy</a></li>
+						<li><a href="/cookies">Cookie Policy</a></li>
+						<li><a href="/terms">Terms of Use</a></li>
+						<li><a href="/disclaimer">Disclaimer</a></li>
+					</ul>
+				</div>
+			</nav>
+		</div>
+
+		<div class="footer-bottom">
+			<p class="footer-note">
+				Independent Googlebook guide. Not affiliated with Google or any laptop maker. Googlebook is a trademark of Google LLC.
+			</p>
+			<p class="footer-copy">© 2026 GBookInsider</p>
+		</div>
 	</div>
 </footer>
 
@@ -128,7 +156,7 @@
 		align-items: center;
 		gap: 0.65rem;
 		padding: 0.55rem 0.85rem;
-		border-radius: var(--radius-pill);
+		border-radius: var(--radius-lg);
 	}
 
 	.dock-items {
@@ -198,68 +226,142 @@
 	}
 
 	.site-footer {
-		padding-inline: clamp(0.75rem, 2.5vw, 2rem);
-		padding-block-end: 2rem;
+		inline-size: 100%;
+		border-radius: 0;
+		border-inline: 0;
+		border-block-end: 0;
+		outline: 0;
+		margin-block-start: 1.5rem;
 	}
 
 	.footer-inner {
 		max-inline-size: 78rem;
 		margin-inline: auto;
-		padding: 0.85rem 1.25rem;
-		border-radius: var(--radius-pill);
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem 1.25rem;
+		padding-block: clamp(1.5rem, 3vw, 2.25rem);
+		padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+		display: grid;
+		gap: 1.65rem;
+	}
+
+	.footer-top {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr);
+		gap: 1.75rem 2.5rem;
+		align-items: start;
+	}
+
+	.footer-brand-col {
+		display: grid;
+		gap: 0.65rem;
+		justify-items: start;
 	}
 
 	.footer-brand-wrap {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
+		gap: 0.55rem;
 	}
 
 	.footer-logo {
 		display: grid;
 		place-items: center;
-		inline-size: 1.55rem;
-		block-size: 1.55rem;
-		border-radius: 7px;
+		inline-size: 1.85rem;
+		block-size: 1.85rem;
+		border-radius: 9px;
 		background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 6px 14px -4px rgb(37 99 235 / 0.45);
 	}
 
 	.footer-brand {
-		font-size: 0.92rem;
+		font-size: 1.02rem;
 		font-weight: 800;
+		letter-spacing: -0.02em;
+		color: var(--ink-primary);
+	}
+
+	.footer-brand span {
+		font-weight: 500;
+		color: var(--ink-secondary);
+	}
+
+	.footer-summary {
+		margin: 0;
+		max-inline-size: 32ch;
+		font-size: 0.84rem;
+		line-height: 1.55;
+		color: var(--ink-secondary);
+	}
+
+	.footer-menus {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem 1.75rem;
+	}
+
+	.footer-col h2 {
+		margin: 0 0 0.65rem;
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ink-muted);
+	}
+
+	.footer-col ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.footer-col a {
+		display: inline-block;
+		padding-block: 0.24rem;
+		font-size: 0.84rem;
+		font-weight: 600;
+		color: var(--ink-secondary);
+		transition: color 0.15s ease;
+	}
+
+	.footer-col a:hover {
+		color: var(--accent);
+	}
+
+	.footer-bottom {
+		padding-block-start: 1.15rem;
+		border-block-start: 1px solid var(--glass-border-outer);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1.25rem;
 	}
 
 	.footer-note {
 		margin: 0;
 		font-size: 0.78rem;
+		line-height: 1.5;
 		color: var(--ink-muted);
 	}
 
-	.footer-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.1rem 0.95rem;
-		font-size: 0.8rem;
+	.footer-copy {
+		margin: 0;
+		font-size: 0.78rem;
 		font-weight: 600;
-		color: var(--ink-secondary);
+		color: var(--ink-muted);
+		white-space: nowrap;
 	}
 
-	.footer-links a {
-		padding-block: 0.32rem;
+	@media (max-width: 860px) {
+		.footer-top {
+			grid-template-columns: 1fr;
+		}
 	}
 
-	.footer-links a:hover {
-		color: var(--accent);
-	}
-
-	@media (max-width: 920px) {
-		.footer-inner {
-			border-radius: var(--radius-lg);
+	@media (max-width: 560px) {
+		.footer-menus {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

@@ -12,7 +12,7 @@
 
 	const title = 'Cookie Policy | GBookInsider';
 	const description =
-		'GBookInsider sets no advertising or tracking cookies. See the one setting we save in your browser and how to clear it.';
+		'GBookInsider does not set advertising or analytics cookies. Review the single local browser preference used for light and dark mode.';
 	const canonicalUrl = `${SITE_URL}/cookies`;
 
 	const pageJsonLd = serializeJsonLd(
@@ -49,47 +49,47 @@
 
 <LegalShell
 	title="Cookie Policy"
-	subtitle="This site sets no advertising or tracking cookies."
-	updatedAt="December 29, 2026"
+	subtitle="How GBookInsider uses local browser storage without third-party tracking cookies."
+	updatedAt="December 30, 2026"
 >
 	<section>
-		<h2>1. What we store on your device</h2>
+		<h2>1. No advertising or tracking cookies</h2>
 		<p>
-			We store one item, and only if you press the light or dark button:
+			GBookInsider does not place advertising cookies, cross-site analytics cookies, or social media tracking pixels on your device. Because we do not use non-essential tracking cookies, we do not display intrusive third-party consent popups.
+		</p>
+	</section>
+
+	<section>
+		<h2>2. Essential local browser storage</h2>
+		<p>
+			We store a single functional preference locally in your browser, and only if you choose to switch display themes:
 		</p>
 		<ul>
-			<li><strong>gbi-theme</strong> remembers whether you chose light or dark. It stays in your browser until you clear this site's data. It is never sent to us.</li>
+			<li><strong>gbi-theme</strong> saves your chosen light or dark appearance locally in your browser until you clear site data. This value is never transmitted to our servers.</li>
 		</ul>
 		<p>
-			Laptops you add to the comparison tray are kept only while the site is open. They clear when you reload or close the tab.
+			Devices added to your comparison tray are held only in temporary page memory during your active tab session and clear automatically when you reload or close the tab.
 		</p>
 	</section>
 
 	<section>
-		<h2>2. What we don't use</h2>
+		<h2>3. Managing or clearing site data</h2>
 		<p>
-			We don't use advertising cookies, analytics or social media trackers, so there is no cookie banner.
+			You can remove stored site data at any time through your browser's privacy or site settings for gbookinsider.com. Once cleared, the site reverts to your operating system's default light or dark theme.
 		</p>
 	</section>
 
 	<section>
-		<h2>3. How to clear it</h2>
+		<h2>4. External websites</h2>
 		<p>
-			Open your browser's settings and clear the site data for gbookinsider.com. The site will then follow your device's light or dark setting.
+			Official manufacturer product pages and retailer links open external websites that may set their own cookies in accordance with their respective cookie policies.
 		</p>
 	</section>
 
 	<section>
-		<h2>4. Other websites</h2>
+		<h2>5. Changes to this policy</h2>
 		<p>
-			Laptop makers and shops we link to may set their own cookies once you visit them.
-		</p>
-	</section>
-
-	<section>
-		<h2>5. Changes</h2>
-		<p>
-			If we add analytics or anything else that needs your permission, we will update this page first and ask you where the law requires it.
+			If we introduce optional features in the future that require non-essential cookies, we will update this Cookie Policy beforehand and present clear consent controls where required by applicable law.
 		</p>
 	</section>
 </LegalShell>

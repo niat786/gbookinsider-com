@@ -10,9 +10,9 @@
 		serializeJsonLd
 	} from '#lib/seo.js';
 
-	const title = 'About GBookInsider: Who We Are & How We Work';
+	const title = 'About GBookInsider | Independent Googlebook Hardware Guide';
 	const description =
-		'GBookInsider compares Googlebook laptops in plain words, links to its sources and says clearly what has not been tested.';
+		'Learn how GBookInsider compares official Googlebook laptops from Acer, ASUS, Dell (XPS), HP, and Lenovo using verified manufacturer specifications and clear sourcing.';
 	const canonicalUrl = `${SITE_URL}/about`;
 
 	const pageJsonLd = serializeJsonLd(
@@ -49,57 +49,65 @@
 
 <main id="main-content" class="about-shell">
 	<header class="about-hero glass-panel-strong">
-		<h1>We help you pick the right Googlebook.</h1>
+		<h1>Accurate Googlebook specs, compared side by side.</h1>
 		<p>
-			GBookInsider compares the Googlebook laptops made by Acer, ASUS, Dell, HP and Lenovo. We put prices, specs and drawbacks in one place, in plain words, and link to our sources.
+			GBookInsider is an independent hardware reference covering the official Googlebook laptops from Acer, ASUS, Dell (XPS), HP, and Lenovo. We organize verified specifications, US pricing, port layouts, and key tradeoffs in one place so buyers can compare models quickly and accurately.
 		</p>
 	</header>
 
 	{#if SITE_OWNER.name}
 		<section class="editorial-pledge glass-panel">
-			<h2>Who runs this site</h2>
+			<h2>Publisher</h2>
 			<p>
-				GBookInsider is run by {SITE_OWNER.name}{SITE_OWNER.location
+				GBookInsider is published by {SITE_OWNER.name}{SITE_OWNER.location
 					? `, based in ${SITE_OWNER.location}`
 					: ''}. {SITE_OWNER.bio}
 			</p>
 		</section>
 	{/if}
 
-	<section class="pillars-grid" aria-label="How we work">
+	<section class="pillars-grid" aria-label="Our editorial standards">
 		<article class="pillar-card glass-panel">
-			<span class="pillar-num mono-metric">Sources</span>
-			<h2>You can check our facts</h2>
-			<p>Every model page links to the maker's or store's page. It also shows where we saw the price and when.</p>
+			<span class="pillar-num mono-metric">Primary Sources</span>
+			<h2>Verifiable hardware data</h2>
+			<p>
+				Every device page links directly to the official manufacturer listing and records where and when US pricing was checked.
+			</p>
 		</article>
 
 		<article class="pillar-card glass-panel">
-			<span class="pillar-num mono-metric">Testing</span>
-			<h2>We say what we have not tested</h2>
-			<p>We have not used these laptops ourselves yet. Battery hours are claims from Google or the maker, and we label them that way.</p>
+			<span class="pillar-num mono-metric">Accuracy</span>
+			<h2>Clear specs and tradeoffs</h2>
+			<p>
+				We highlight both strengths and practical limits, such as port selection, display type, weight, and claimed battery life, without marketing fluff.
+			</p>
 		</article>
 
 		<article class="pillar-card glass-panel">
-			<span class="pillar-num mono-metric">AI</span>
-			<h2>We tell you how we use AI</h2>
-			<p>AI tools help us write, organize data and build the site. We are responsible for what we publish.</p>
+			<span class="pillar-num mono-metric">Honest Testing</span>
+			<h2>Specs kept separate from reviews</h2>
+			<p>
+				Manufacturer battery ratings are clearly labeled as claimed. Full hands-on reviews are published only after dedicated model research and testing.
+			</p>
 		</article>
 
 		<article class="pillar-card glass-panel">
-			<span class="pillar-num mono-metric">Mistakes</span>
-			<h2>We fix errors in the open</h2>
-			<p>Tell us if something is wrong. We aim to fix confirmed mistakes within 48 hours, and we list important ones on our policy page.</p>
+			<span class="pillar-num mono-metric">Accountability</span>
+			<h2>Prompt corrections</h2>
+			<p>
+				Hardware SKUs and retail prices shift frequently. Readers can report updates directly, and confirmed corrections are typically published within 48 hours.
+			</p>
 		</article>
 	</section>
 
 	<section class="editorial-pledge glass-panel">
-		<h2>Independent</h2>
+		<h2>Editorial independence</h2>
 		<p>
-			We are not connected to Google or any laptop maker, and nobody pays us to list or rank a laptop.
+			GBookInsider is not affiliated with, endorsed by, or sponsored by Google LLC or any laptop manufacturer. No company pays to appear in our comparison matrix or influence our coverage.
 		</p>
 		<div class="pledge-links">
 			<a href="/editorial-policy" class="glass-pill is-active">Editorial Policy</a>
-			<a href="/contact" class="glass-pill">Report a mistake</a>
+			<a href="/contact" class="glass-pill">Contact &amp; Corrections</a>
 			<a href="/disclaimer" class="glass-pill">Disclaimer</a>
 			<a href="/privacy" class="glass-pill">Privacy Policy</a>
 		</div>
