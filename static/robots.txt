@@ -1,0 +1,10 @@
+# Allow search engines and AI agents to index public hardware specs
+User-agent: *
+Allow: /
+
+Sitemap: https://gbookinsider.com/sitemap.xml
+
+# Machine-readable summaries for AI agents
+# https://gbookinsider.com/llms.txt
+# https://gbookinsider.com/llms-full.txt
+# https://gbookinsider.com/api/googlebooks.json
